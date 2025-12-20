@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KalkulusPintar - Platform Akademik Profesional</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900">
+
+    <nav class="sticky top-0 z-50 glass border-b border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 group cursor-pointer" onclick="showTab('home')">
+                    <div
+                        class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-2.5 rounded-2xl shadow-lg group-hover:rotate-12 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-extrabold text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-600">KalkulusPintar</span>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-1 text-sm font-semibold">
+                    <button onclick="showTab('home')"
+                        class="nav-link px-4 py-2.5 rounded-xl text-blue-600 bg-blue-50/50" id="btn-home">Home</button>
+                    <button onclick="showTab('tentang')" class="nav-link px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"
+                        id="btn-tentang">Tentang</button>
+                    <button onclick="showTab('materi')"
+                        class="nav-link px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"
+                        id="btn-materi">Materi</button>
+                    <button onclick="showTab('latihan')"
+                        class="nav-link px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"
+                        id="btn-latihan">Latihan</button>
+                    <button onclick="showTab('kalkulator')"
+                        class="nav-link px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"
+                        id="btn-kalkulator">Kalkulator</button>
+                    <button onclick="showTab('pengembang')"
+                        class="nav-link px-4 py-2.5 rounded-xl hover:bg-slate-100 transition"
+                        id="btn-pengembang">Tim</button>
+                </div>
+
+                <button id="mobile-menu-btn"
+                    class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="lg:hidden">
+                <div class="flex flex-col space-y-2 pb-6 px-4">
+                    <button onclick="showTab('home')"
+                        class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-100 font-medium">Home</button>
+                    <button onclick="showTab('materi')"
+                        class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-100 font-medium">Materi</button>
+                    <button onclick="showTab('latihan')"
+                        class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-100 font-medium">Latihan</button>
+                    <button onclick="showTab('kalkulator')"
+                        class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-100 font-medium">Kalkulator</button>
+                    <button onclick="showTab('pengembang')"
+                        class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-100 font-medium">Tim
+                        Pengembang</button>
+                    <button onclick="showTab('tentang')"
+                        class="w-full text-left px-4 py-3 rounded-xl hover:bg-slate-100 font-medium">Tentang
+                        Kami</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 min-h-screen">
+        <section id="home" class="tab-content active">
+            <div class="grid lg:grid-cols-2 gap-16 items-center min-h-[60vh]">
+                <div class="order-2 lg:order-1 text-center lg:text-left">
+                    <div
+                        class="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-bold mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                        </span>
+                        <span>Masa Depan Pembelajaran Kalkulus</span>
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-8">
+                        Belajar <span
+                            class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">Matematika</span>
+                        Dengan Terstruktur.
+                    </h1>
+                    <p class="text-xl text-slate-600 mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Akses modul materi terlengkap, latihan soal adaptif per topik, dan mesin kalkulator cerdas untuk
+                        membantu perjalanan akademis Anda.
+                    </p>
+                    <div
+                        class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button onclick="showTab('materi')"
+                            class="bg-blue-600 text-white px-10 py-4 rounded-2xl font-bold shadow-xl shadow-blue-200 hover:bg-blue-700 transition-all">Mulai
+                            Belajar</button>
+                        <button onclick="showTab('latihan')"
+                            class="bg-white text-slate-700 border border-slate-200 px-10 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all">Latihan
+                            Soal</button>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <div
+                            class="absolute -inset-4 bg-gradient-to-tr from-blue-600/20 to-purple-600/20 rounded-[40px] blur-3xl">
+                        </div>
+                        <div
+                            class="relative bg-white p-12 rounded-[40px] shadow-2xl border border-white/50 flex items-center justify-center overflow-hidden">
+                            <div class="absolute top-0 right-0 p-4 opacity-10 text-8xl font-serif">∫</div>
+                            <div class="text-center z-10">
+                                <div class="text-6xl text-blue-600 font-bold mb-4 italic">$\frac{dy}{dx} = f'(x)$</div>
+                                <div class="h-1.5 w-24 bg-blue-100 mx-auto rounded-full mb-4"></div>
+                                <p class="text-blue-900/40 font-bold tracking-widest uppercase text-xs">Standard Academy
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="materi" class="tab-content">
+            <div id="materi-list-view">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-4xl font-extrabold mb-4 text-slate-900">Modul Pembelajaran</h2>
+                    <p class="text-slate-500 text-lg">Pilih topik materi di bawah ini untuk melihat penjabaran konsep
+                        dan contoh soal yang sangat detail.</p>
+                </div>
+                <div id="materi-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+
+            <div id="materi-detail-view" class="max-w-5xl mx-auto hidden">
+                <button onclick="closeMateriDetail()"
+                    class="mb-8 text-slate-400 hover:text-blue-600 transition flex items-center font-bold group">
+                    <svg class="w-5 h-5 mr-2 group-hover:-translate-x-1 transition" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    Kembali ke Daftar Materi
+                </button>
+
+                <div
+                    class="bg-white p-8 lg:p-14 rounded-[48px] shadow-2xl border border-slate-100 overflow-hidden relative">
+                    <div id="detail-content" class="max-w-none"></div>
+                    <div
+                        class="mt-16 pt-10 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <p class="text-slate-400 text-sm font-medium italic">Selesai mempelajari materi? Uji kemampuan
+                            Anda melalui evaluasi per topik.</p>
+                        <button id="go-to-quiz-btn"
+                            class="bg-blue-600 text-white px-12 py-5 rounded-2xl font-bold shadow-2xl shadow-blue-100 hover:bg-blue-700 transition w-full sm:w-auto">Mulai
+                            Kuis Topik Ini</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="latihan" class="tab-content">
+            <div id="quiz-selection" class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold mb-4">Bank Soal Terstruktur</h2>
+                    <p class="text-slate-500">Pilih materi spesifik untuk melatih pemahaman Anda secara mendalam.</p>
+                </div>
+                <div id="quiz-menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div id="quiz-active" class="max-w-3xl mx-auto hidden">
+                <div class="bg-white p-8 lg:p-12 rounded-[40px] shadow-2xl border border-slate-100">
+                    <div class="flex items-center justify-between mb-8">
+                        <button onclick="exitQuiz()"
+                            class="text-slate-400 hover:text-red-500 transition flex items-center font-bold">
+                            <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                            Batal
+                        </button>
+                        <span id="quiz-progress"
+                            class="text-xs font-black uppercase tracking-widest text-blue-600 bg-blue-50 px-4 py-2 rounded-full border border-blue-100">Progress:
+                            1/10</span>
+                    </div>
+
+                    <div id="question-area">
+                        <div class="math-container mb-10">
+                            <h3 id="question-text" class="text-2xl font-bold text-slate-800 leading-snug"></h3>
+                        </div>
+                        <div id="options-grid" class="grid gap-5"></div>
+                    </div>
+
+                    <div id="quiz-result-area" class="hidden text-center py-12">
+                        <div id="result-emoji" class="text-8xl mb-6">🏆</div>
+                        <h3 class="text-3xl font-extrabold mb-2 text-slate-900">Evaluasi Selesai</h3>
+                        <div class="text-7xl font-black text-blue-600 mb-10" id="result-score">0 / 10</div>
+                        <button onclick="exitQuiz()"
+                            class="bg-slate-900 text-white px-12 py-5 rounded-2xl font-bold hover:bg-slate-800 transition shadow-xl">Kembali
+                            ke Beranda Kuis</button>
+                    </div>
+
+                    <div id="quiz-nav"
+                        class="mt-12 flex flex-col sm:flex-row justify-between items-center gap-6 border-t border-slate-50 pt-10">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">Sistem Penilaian
+                            Otomatis</div>
+                        <button id="next-btn" onclick="nextQuestion()"
+                            class="bg-blue-600 text-white px-12 py-4 rounded-2xl font-bold hover:bg-blue-700 disabled:opacity-30 disabled:cursor-not-allowed transition w-full sm:w-auto shadow-lg"
+                            disabled>Lanjut</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kalkulator" class="tab-content">
+            <div class="max-w-2xl mx-auto bg-white p-10 lg:p-14 rounded-[48px] shadow-2xl border border-slate-100 text-center">
+                <h2 class="text-3xl font-extrabold mb-8 text-slate-900">Universal Calculus Solver</h2>
+                <div class="space-y-6 text-left">
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 mb-2 uppercase tracking-widest text-center">Pilih
+                            Mode Kalkulasi (Sesuai Materi)</label>
+                        <select id="calc-mode"
+                            class="w-full px-6 py-4 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-blue-500 outline-none font-bold text-slate-700 appearance-none">
+                            <option value="limit">Materi 1 & 2: Limit & Kekontinuan</option>
+                            <option value="derive">Materi 3, 4 & 5: Turunan & Aplikasi</option>
+                            <option value="integrate">Materi 6, 7 & 8: Integral & Substitusi</option>
+                            <option value="parsial">Materi 9: Integral Parsial</option>
+                            <option value="geometri">Materi 10: Luas & Volume</option>
+                        </select>
+                    </div>
+        
+                    <div>
+                        <label
+                            class="block text-xs font-black text-slate-400 mb-4 uppercase tracking-widest text-center">Masukkan
+                            Fungsi f(x)</label>
+                        <input type="text" id="calc-input" placeholder="Contoh: x^2 + sin(x)"
+                            class="w-full px-8 py-6 rounded-3xl bg-slate-50 border-2 border-transparent focus:border-blue-500 focus:bg-white outline-none transition-all text-2xl font-medium text-center shadow-inner">
+                    </div>
+        
+                    <button onclick="comprehensiveCalculate()"
+                        class="w-full bg-blue-600 text-white py-5 rounded-3xl font-bold hover:bg-blue-700 transition shadow-xl shadow-blue-100">Dapatkan
+                        Solusi Materi</button>
+        
+                    <div id="calc-result"
+                        class="mt-10 p-10 bg-slate-50 rounded-[32px] hidden border-2 border-dashed border-slate-200">
+                        <div id="result-label"
+                            class="text-[10px] font-black uppercase text-slate-400 mb-4 text-center tracking-widest">Hasil
+                            Analisis Akademik</div>
+                        <div id="result-text"
+                            class="text-2xl font-bold text-blue-700 italic tracking-wide text-center overflow-x-auto"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pengembang" class="tab-content text-center">
+            <h2 class="text-3xl font-extrabold mb-12">Dewan Pengembang</h2>
+            <div id="dev-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+        </section>
+
+        <section id="tentang" class="tab-content">
+            <div class="max-w-6xl mx-auto">
+                <div
+                    class="grid lg:grid-cols-2 gap-12 items-center bg-white p-8 lg:p-16 rounded-[56px] shadow-sm border border-slate-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-600 to-indigo-600"></div>
+        
+                    <div class="order-2 lg:order-1">
+                        <h2 class="text-4xl font-extrabold mb-6 text-slate-900 leading-tight">Dedikasi untuk Pembelajaran
+                            Kalkulus</h2>
+                        <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+                            <p>
+                                <span class="font-bold text-blue-600 text-xl">KalkulusPintar</span> hadir sebagai platform
+                                pendukung akademik yang dirancang khusus untuk membantu mahasiswa dalam mendalami mata kuliah
+                                Kalkulus.
+                            </p>
+                            <p class="bg-blue-50/50 p-6 rounded-3xl border-l-4 border-blue-600 italic">
+                                "Tujuan utama kami adalah mempermudah mahasiswa dalam mempelajari dan memahami setiap konsep
+                                kalkulus secara mendalam, khususnya bagi mahasiswa di bawah bimbingan <strong>Ibu Masnia,
+                                    M.Pd.</strong> sebagai dosen pengampu mata kuliah ini."
+                            </p>
+                            <p>
+                                Melalui platform ini, kami menyediakan akses ke materi yang terstruktur, latihan soal adaptif,
+                                dan alat bantu hitung yang diselaraskan dengan standar pembelajaran di kelas beliau.
+                            </p>
+                        </div>
+                    </div>
+        
+                    <div class="order-1 lg:order-2">
+                        <div class="relative group">
+                            <div
+                                class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[40px] blur opacity-10 group-hover:opacity-30 transition duration-1000">
+                            </div>
+                            <div
+                                class="relative bg-slate-100 rounded-[40px] overflow-hidden shadow-2xl aspect-video lg:aspect-square">
+                                <img src="img/dosen.png"
+                                    alt="Mahasiswa Belajar"
+                                    class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                                    <p class="text-white font-medium text-sm">Membangun pemahaman logis bersama Ibu Masnia,
+                                        M.Pd.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-16 mt-20 text-center text-xs font-semibold tracking-widest uppercase">
+        <p>&copy; 2024 Tim KalkulusPintar. Proudly made for academic excellence.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
